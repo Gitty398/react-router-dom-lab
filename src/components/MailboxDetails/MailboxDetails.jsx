@@ -1,16 +1,28 @@
-import React from 'react'
 
-const MailboxDetails = (props) => {
+import { useParams } from 'react-router';
 
+const MailboxDetails = ({ mailboxes }) => {
     const { mailboxId } = useParams();
-    const selectedBox = props.mailboxes.find(
+
+    const selectedBox = mailboxes.find(
         (mailbox) => mailbox._id === Number(mailboxId)
     );
 
-
+    if (!selectedBox) return <h2>Mailbox not found</h2>
 
     return (
-        <div>MailboxDetails</div>
+        <>
+            <dl key={selectedBox._id}>
+                <dt>Box ID:</dt>
+                <dd>{selectedBox._id}</dd>
+
+                <dt>Box Holder:</dt>
+                <dd>{selectedBox.boxOwner}</dd>
+
+                <dt>Box Size:</dt>
+                <dd>{selectedBox.boxSize}</dd>
+            </dl>
+        </>
     )
 }
 
